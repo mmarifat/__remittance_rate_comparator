@@ -8,7 +8,8 @@ interface Calculator {
 }
 
 // Paysend's corridor pages use a country slug; an unknown one silently shows a different corridor.
-const SLUGS: Record<string, string> = {
+// Every sending country needs one, so the record is keyed by CountryCode and a missing entry won't compile.
+export const SLUGS: Record<CountryCode, string> = {
   GB: "the-united-kingdom",
   IT: "italy",
   ES: "spain",
@@ -16,6 +17,8 @@ const SLUGS: Record<string, string> = {
   DE: "germany",
   PT: "portugal",
   IE: "ireland",
+  BE: "belgium",
+  NL: "netherlands",
   US: "the-united-states-of-america",
   CA: "canada",
 };
