@@ -533,6 +533,24 @@ These three were asked about after the survey and probed by hand on 2026-11-04, 
 
 ---
 
+### 4.4 Belgium and the Netherlands added as euro sending countries
+
+On 2026-12-10 every euro provider was checked from Belgium and from the Netherlands, to Bangladesh and to Pakistan. These are the four checks the site itself runs, including the 10% check against mid-market. A route was switched on only where the provider's own check returned a plausible quote.
+
+| Provider | Belgium | Netherlands | Why not |
+|---|---|---|---|
+| Taptap Send, Wise, WorldRemit, NALA, Paysend, Profee, Transfer Galaxy, XE, Xoom, Dahabshiil | Both | Both | – |
+| Western Union | Both | Both | – |
+| MoneyGram | Bangladesh | Bangladesh | Its euro Pakistan route isn't offered (4.3) |
+| Remitly | Both | Bangladesh | NL to Pakistan answered HTTP 429 twice, so it is unverified |
+| TransferGo | Both | – | NL answered HTTP 429, so it is unverified |
+| Sendwave | Both | – | Its pricing answers HTTP 422 for Dutch senders |
+| LemFi | – | – | No Belgian or Dutch page (HTTP 404) |
+| Instarem, Ria | – | – | Both refuse the site everywhere (HTTP 403), so neither could be checked |
+| National Exchange Co., OFX | – | – | Italy only, as before |
+
+That gives Belgium 15 providers to Bangladesh and 14 to Pakistan, and the Netherlands 13 and 11. Visitors located in Belgium or the Netherlands now start on their own country instead of Italy.
+
 ## 5. LemFi
 
 **What it is:**

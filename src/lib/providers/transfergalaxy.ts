@@ -17,7 +17,7 @@ const DESTINATIONS: Record<string, { slug: string; alpha3: string; services: [st
 const page = (_country: string, corridor: Pick<Corridor, "to">) => `${BASE}/en/destination/${DESTINATIONS[corridor.to].slug}/`;
 
 // Transfer Galaxy sends from the UK and the EU (not the US; its Canadian calculator doesn't serve these yet).
-const EURO = ["IT", "ES", "FR", "DE", "PT", "IE"] as const;
+const EURO = ["IT", "ES", "FR", "DE", "PT", "IE", "BE", "NL"] as const;
 const ROUTES: Routes = {
   "GBP-BDT": { url: page },
   "EUR-BDT": { url: page, countries: EURO },

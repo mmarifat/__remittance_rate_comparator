@@ -15,7 +15,11 @@ interface TransferGoQuotes {
 // TransferGo sends from the UK and Europe; it doesn't offer US or Canadian senders.
 const url = (_country: string, corridor: Corridor) =>
   `https://www.transfergo.com/send-money-to-${destinationOf(corridor).slug}`;
-const ROUTES: Routes = { "GBP-BDT": { url }, "EUR-BDT": { url }, "GBP-PKR": { url }, "EUR-PKR": { url } };
+// The Netherlands isn't verified yet: TransferGo answered HTTP 429 when it was checked (December 2026).
+const EURO = ["IT", "ES", "FR", "DE", "PT", "IE", "BE"] as const;
+const ROUTES: Routes = {
+  "GBP-BDT": { url }, "EUR-BDT": { url, countries: EURO }, "GBP-PKR": { url }, "EUR-PKR": { url, countries: EURO },
+};
 
 export const transfergo: ProviderDef = {
   id: "transfergo",

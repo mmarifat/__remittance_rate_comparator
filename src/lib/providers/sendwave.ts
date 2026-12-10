@@ -16,9 +16,11 @@ interface SendwavePrice {
 // Sendwave has no country landing pages; its currency page shows the rate and links to the app.
 const url = (_country: string, corridor: Corridor) =>
   `https://www.sendwave.com/en/currency-converter/currencies/${corridor.to.toLowerCase()}_${destinationOf(corridor).country.toLowerCase()}`;
+// Not from the Netherlands: Sendwave's pricing answers HTTP 422 for NL senders.
+const EURO = ["IT", "ES", "FR", "DE", "PT", "IE", "BE"] as const;
 const ROUTES: Routes = {
-  "GBP-BDT": { url }, "EUR-BDT": { url }, "USD-BDT": { url }, "CAD-BDT": { url },
-  "GBP-PKR": { url }, "EUR-PKR": { url }, "USD-PKR": { url }, "CAD-PKR": { url },
+  "GBP-BDT": { url }, "EUR-BDT": { url, countries: EURO }, "USD-BDT": { url }, "CAD-BDT": { url },
+  "GBP-PKR": { url }, "EUR-PKR": { url, countries: EURO }, "USD-PKR": { url }, "CAD-PKR": { url },
 };
 
 export const sendwave: ProviderDef = {

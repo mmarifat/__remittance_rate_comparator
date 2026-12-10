@@ -7,6 +7,8 @@ export const COUNTRIES = {
   DE: { name: "Germany", iso3: "DEU", numeric: 276 },
   PT: { name: "Portugal", iso3: "PRT", numeric: 620 },
   IE: { name: "Ireland", iso3: "IRL", numeric: 372 },
+  BE: { name: "Belgium", iso3: "BEL", numeric: 56 },
+  NL: { name: "Netherlands", iso3: "NLD", numeric: 528 },
   US: { name: "United States", iso3: "USA", numeric: 840 },
   CA: { name: "Canada", iso3: "CAN", numeric: 124 },
 } as const;
@@ -59,7 +61,7 @@ export interface Corridor {
 
 // Euro prices differ by country, so a euro sender picks theirs. Italy comes first: it has the largest
 // Bangladeshi community in the eurozone and the widest provider coverage.
-const EURO_COUNTRIES = ["IT", "ES", "FR", "DE", "PT", "IE"] as const;
+const EURO_COUNTRIES = ["IT", "ES", "FR", "DE", "PT", "IE", "BE", "NL"] as const;
 
 export const CORRIDORS = [
   { id: "GBP-BDT", from: "GBP", to: "BDT", sendCountry: "GB", sendCountries: ["GB"], currencyName: "Pound", typicalRate: 163 },

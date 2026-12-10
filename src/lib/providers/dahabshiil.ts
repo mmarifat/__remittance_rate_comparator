@@ -25,7 +25,7 @@ const PAYOUTS: [string, DeliveryMethod][] = [
 
 // Dahabshiil's US arm doesn't serve Bangladesh or Pakistan; the UK, EU and Canadian arms do.
 const url = (_country: string, corridor: Corridor) => `https://www.dahabshiil.com/send-money-to-${destinationOf(corridor).slug}/`;
-const EURO = ["IT", "ES", "FR", "DE", "PT", "IE"] as const;
+const EURO = ["IT", "ES", "FR", "DE", "PT", "IE", "BE", "NL"] as const;
 const ROUTES: Routes = {
   "GBP-BDT": { url },
   "EUR-BDT": { url, countries: EURO },

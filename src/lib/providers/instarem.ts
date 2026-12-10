@@ -25,9 +25,12 @@ const LOCAL_PAGES = new Set(["GB", "US", "CA", "DE", "FR", "IE"]);
 const url = (country: CountryCode, corridor: Corridor) =>
   `https://www.instarem.com/${LOCAL_PAGES.has(country) ? `en-${country.toLowerCase()}` : "en"}/send-money-to-${destinationOf(corridor).slug}/`;
 // Not offered from Canada to Pakistan.
+// Belgium and the Netherlands aren't verified: Instarem refused every request when they were checked
+// (HTTP 403, December 2026).
+const EURO = ["IT", "ES", "FR", "DE", "PT", "IE"] as const;
 const ROUTES: Routes = {
-  "GBP-BDT": { url }, "EUR-BDT": { url }, "USD-BDT": { url }, "CAD-BDT": { url },
-  "GBP-PKR": { url }, "EUR-PKR": { url }, "USD-PKR": { url },
+  "GBP-BDT": { url }, "EUR-BDT": { url, countries: EURO }, "USD-BDT": { url }, "CAD-BDT": { url },
+  "GBP-PKR": { url }, "EUR-PKR": { url, countries: EURO }, "USD-PKR": { url },
 };
 
 export const instarem: ProviderDef = {

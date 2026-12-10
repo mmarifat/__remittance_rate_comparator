@@ -29,9 +29,11 @@ const AMOUNT = 1000;
 
 const url = (country: CountryCode, corridor: Corridor) =>
   `https://www.remitly.com/${country.toLowerCase()}/en/${destinationOf(corridor).slug}`;
+// The Netherlands to Pakistan isn't verified yet: Remitly answered HTTP 429 when it was checked
+// (December 2026). The Netherlands to Bangladesh was.
 const ROUTES: Routes = {
   "GBP-BDT": { url }, "EUR-BDT": { url }, "USD-BDT": { url }, "CAD-BDT": { url },
-  "GBP-PKR": { url }, "EUR-PKR": { url }, "USD-PKR": { url }, "CAD-PKR": { url },
+  "GBP-PKR": { url }, "EUR-PKR": { url, countries: ["IT", "ES", "FR", "DE", "PT", "IE", "BE"] }, "USD-PKR": { url }, "CAD-PKR": { url },
 };
 
 export const remitly: ProviderDef = {

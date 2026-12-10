@@ -9,9 +9,12 @@ const AMOUNT = 1000;
 
 const url = (country: CountryCode, corridor: Corridor) =>
   `https://www.riamoneytransfer.com/en-${country.toLowerCase()}/send-money-to-${destinationOf(corridor).slug}/`;
+// Belgium and the Netherlands aren't verified: Ria refused every request when they were checked
+// (HTTP 403, December 2026).
+const EURO = ["IT", "ES", "FR", "DE", "PT", "IE"] as const;
 const ROUTES: Routes = {
-  "GBP-BDT": { url }, "EUR-BDT": { url }, "USD-BDT": { url }, "CAD-BDT": { url },
-  "GBP-PKR": { url }, "EUR-PKR": { url }, "USD-PKR": { url }, "CAD-PKR": { url },
+  "GBP-BDT": { url }, "EUR-BDT": { url, countries: EURO }, "USD-BDT": { url }, "CAD-BDT": { url },
+  "GBP-PKR": { url }, "EUR-PKR": { url, countries: EURO }, "USD-PKR": { url }, "CAD-PKR": { url },
 };
 
 const METHODS: [string, DeliveryMethod][] = [

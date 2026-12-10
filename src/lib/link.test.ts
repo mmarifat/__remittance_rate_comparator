@@ -12,7 +12,9 @@ describe("homeFor", () => {
   });
 
   it("gives other eurozone visitors euro prices from Italy, and everyone else GBP", () => {
-    expect(homeFor("NL")).toEqual({ corridorId: "EUR-BDT", country: "IT" });
+    expect(homeFor("AT")).toEqual({ corridorId: "EUR-BDT", country: "IT" });
+    expect(homeFor("NL")).toEqual({ corridorId: "EUR-BDT", country: "NL" });
+    expect(homeFor("BE")).toEqual({ corridorId: "EUR-BDT", country: "BE" });
     expect(homeFor("BD")).toEqual({ corridorId: "GBP-BDT", country: "GB" });
     expect(homeFor(null)).toEqual({ corridorId: "GBP-BDT", country: "GB" });
   });

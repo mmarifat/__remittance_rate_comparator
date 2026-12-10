@@ -30,7 +30,7 @@ Every attempt counts towards the minute, so retrying in a tight loop stays limit
 
 `corridor` is the sending and receiving currency: `GBP-BDT`, `EUR-BDT`, `USD-BDT`, `CAD-BDT`, `GBP-PKR`, `EUR-PKR`, `USD-PKR`, `CAD-PKR`. You can pass `from=GBP&to=PKR` instead, on every endpoint; `from` and `to` always mean currencies. Passing only one of them is an error.
 
-`country` picks the sending country where a currency is sent from several (euros: IT by default, also ES, FR, DE, PT, IE). Rates work from every listed country.
+`country` picks the sending country where a currency is sent from several (euros: IT by default, also ES, FR, DE, PT, IE, BE and NL). Rates work from every listed country.
 
 ## Endpoints
 
