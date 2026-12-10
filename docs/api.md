@@ -113,7 +113,7 @@ The API needs a Postgres database for its customers, keys and usage counters, no
    ```
 2. Create a customer and a key. The key is shown once:
    ```bash
-   bun --env-file=.env.local run admin create-org "SonaliPay" --plan pro
+   bun --env-file=.env.local run admin create-org "Acme Remit" --plan pro
    bun --env-file=.env.local run admin create-key <organization id> "Production"
    ```
    `admin` also lists, revokes, changes plans and suspends. See the top of `scripts/admin.ts`.

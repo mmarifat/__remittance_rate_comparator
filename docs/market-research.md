@@ -496,7 +496,9 @@ Every integrated provider was tried against the four PKR corridors with `bun run
 | Skrill | GBP | Via Wise's feed |
 | Pangea | None | Its calculator returns HTTP 500 for Pakistan, and its site has no Pakistan page |
 | BMO | None | Not in Wise's CAD-PKR feed |
-| SonaliPay, Sonali Exchange, REMITnGO | None | Bangladesh only |
+| SonaliPay | GBP, since December 2026 | UK only. Its calculator prices PKR (paid out through Faysal Bank), although the site's currency menu doesn't list it yet; bank and cash, no wallet |
+| REMITnGO | GBP, since December 2026 | UK only. Bank transfer and cash pickup; its calculator offers no Pakistan wallet |
+| Sonali Exchange | None | Bangladesh only |
 
 Testing PKR also turned up problems in how some existing providers were priced, which affected BDT as well:
 
@@ -775,35 +777,52 @@ Done since this survey:
 
 ### 7.4 Before charging for the API: providers' terms
 
-A separate pass read each large provider's own terms of use. **This is not legal advice**: take it to an IP and commercial solicitor.
+The terms of use of every provider serving GBP or EUR to BDT or PKR were read again in December 2026: 28 providers. Pangea, BOSS Money, Sonali Exchange and BMO serve only USD or CAD and weren't part of this pass. **This is not legal advice**: take it to an IP and commercial solicitor.
 
-The clauses below are paraphrased; check the exact wording at each provider's site. Several of them sit in customer agreements. Whether those bind a visitor who never signed up is one of the questions for the solicitor.
+The clauses are paraphrased; check the exact wording at each provider's site. Several of them sit in customer agreements. Whether those bind a visitor who never signed up is one of the questions for the solicitor.
 
 | Provider | What its terms say about automated access or reuse | Classification | Legitimate route found |
 |---|---|---|---|
-| Wise | No bots, or monitoring or copying, without written permission; no commercial use or resale of Wise materials (UK customer agreement, October 2026) | Prohibits | An authenticated comparison API (marked informational), affiliates, Wise Platform. The API terms bar passing the API to third parties |
-| Remitly | No bots or monitoring; page copies are for personal, non-commercial use | Prohibits | Partner programme (Impact); no public rate API |
-| Western Union | US mobile terms ban automated access and commercial use without consent; nothing similar found in the GB transfer terms | Prohibits (US) | Affiliates; developer portal for enrolled partners |
-| MoneyGram | US terms ban automated access and copying | Prohibits | Developer portal (Quote API); partners |
-| Ria | Bans automated extraction of materials, data or information, and names pricing explicitly | Prohibits | Affiliates; digital-partner API |
-| XE | Personal, non-commercial use only; no scraping, caching or mirroring, or use that competes with XE. Its quote responses also say so | Prohibits | Paid currency-data API (mid-market rates, not transfer quotes); affiliates |
-| WorldRemit, Sendwave (Zepz) | No copying or monitoring by bot or by hand without written permission | Prohibits | WorldRemit affiliates; nothing for Sendwave |
-| Taptap Send | Bans automated access and commercial use (UK, January 2026) | Prohibits | Affiliate terms bar working with competing remitters |
-| Paysend | No automation clause in its UK/EEA or US terms | Silent | Enterprise payouts API; ambassador programme |
-| Instarem | Global terms bar resale and commercial exploitation; Canadian terms also ban bots | Restricts or prohibits | Nium developer platform |
-| Xoom | Bans automated devices, data mining, scraping and resale | Prohibits | None confirmed |
-| LemFi | US terms ban automated access and resale; UK terms have only general IP limits | Prohibits (US), silent (UK) | Affiliate promo codes only |
-| ACE Money Transfer | Content for personal, non-commercial use | Restricts | Consumer referral programme only |
+| Wise | No robot or other automatic device to monitor or copy the site, and no business or commercial use (UK customer agreement, 30 November 2026; US agreement the same) | Prohibits | Wise Platform API and API partner programme |
+| Remitly | No robot, spider, scraper or manual process to monitor or copy the site; copies for personal, non-commercial use only (UK user agreement) | Prohibits | Referral programme only; no public rate API |
+| Western Union | US website and mobile terms ban robots, spiders, scrapers and commercial use; the GB money-transfer terms have nothing similar | Prohibits (US), silent (GB) | Agent, bill-pay partner and referral programmes |
+| MoneyGram | The site refused automated reading in December 2026. The November 2026 pass found its US terms ban automated access and copying | Prohibits (unconfirmed) | Developer portal (Quote API) |
+| Ria | The site refused automated reading in December 2026. The November 2026 pass found it bans automated extraction and names pricing; its ban on commercial use is confirmed | Prohibits (unconfirmed) | Partner integrations |
+| XE | No screen scraping, caching or mirroring; personal, non-commercial use only; no use that competes with XE. Its quote responses also say so | Prohibits | Paid currency-data API (mid-market rates, not transfer quotes); affiliates |
+| WorldRemit | No robot, spider or scraper, and no copying or monitoring the site without written permission | Prohibits | Affiliate programme |
+| Sendwave | Same company and terms framework as WorldRemit (Zepz); its own UK terms are a PDF this pass couldn't read | Prohibits | Zepz partnerships |
+| Taptap Send | No robot, spider or scraper; no commercial use without permission (UK user agreement v7, January 2026). Its influencer terms bar working for competing remitters | Prohibits | Affiliate and influencer programmes |
+| Xoom | No automated devices, data mining, robots or scraping; no copying or resale (user agreement, May 2026) | Prohibits | None found |
+| TransferGo | No robot, spider, crawler or scraper; no commercial reuse of the site (UK terms, May 2026) | Prohibits | Business API, for account holders |
+| Profee | No robot or automatic device to monitor or copy the site, and no bypassing robot-exclusion headers (terms V1.2026, Cyprus law) | Prohibits | Referral programme; business payouts |
+| Dahabshiil | No scraping or data mining (UK terms via TalkRemit, June 2026); US terms ban robots and scrapers | Prohibits | Agent programme only |
+| National Exchange Co. | No robot, spider or scraper; no commercial use without written permission (Italian law) | Prohibits | None found |
+| BA Exchange | No robot, spider or scraper, and no using the service to obtain information about it (February 2021) | Prohibits | None found |
+| IFIC UK | Same clause as BA Exchange (shared portal template) | Prohibits | None found |
+| RemitChoice | Same clause in its non-UK sections (October 2026); the UK section bans copying beyond personal use | Prohibits | None found |
+| Instarem | No resale, commercial exploitation or copying; a clause on bots couldn't be confirmed because the site refused automated reading | Restricts | Nium developer FX API |
+| OFX | No reproducing, copying or reselling the site, and no commercial use of its content (UK website terms). Its price here comes from Wise's comparison data | Restricts | Partner programme and exchange-rate API |
+| Transfer Galaxy | Personal use only, and no using the service to obtain information about it (EU terms v4.0, Swedish law) | Restricts | None found |
+| LemFi | UK terms give only a personal, non-commercial licence; US terms ban automated access and resale (unconfirmed; the site refused automated reading) | Silent (UK), prohibits (US) | Affiliate programme |
+| REMITnGO | Reproduction is limited; nothing on bots or commercial use | Restricts | None found |
+| NEC Money | No reproducing its content without consent; nothing on bots or commercial use | Restricts | None found |
+| RizRemit | Personal, non-commercial use only; no copying its content | Restricts | None found |
+| Paysend | Nothing on automated access, scraping or reuse (UK/EEA terms, June 2026) | Silent | Enterprise API |
+| NALA | Nothing on automated access, scraping or reuse (UK terms, October 2026) | Silent | Rafiki partner API |
+| Skrill | Its account terms are silent. Its price here comes from Wise's comparison data, so Wise's terms are the ones that matter | Silent | Paysafe developer portal (payments, not rates); affiliates |
+| SonaliPay | Its terms pages are empty | Silent | – |
+
+ACE Money Transfer, read in November 2026 and not integrated, allows personal, non-commercial use only.
 
 **What follows from it:**
 
+- **Only Paysend and NALA have no relevant clause.** NEC Money and REMITnGO limit only reproduction. Every other provider either bans automated access outright or allows personal, non-commercial use only.
 - **Wise's comparison data is the single biggest exposure.** It supplies Skrill, BMO and OFX, and it is the fallback for Remitly, Instarem, Western Union, MoneyGram and Xoom. One objection from Wise would affect eight providers.
 - **The API excludes XE by default.** `API_EXCLUDED_PROVIDERS` removes any other provider without a code change. The API stores no rates, so there is nothing to delete afterwards.
 - **Before taking payment:**
-  - Get written permission from each provider the paid API serves, starting with Wise (its comparison and partner teams) and Remitly.
+  - Get written permission from each provider the paid API serves, starting with Wise (its comparison and partner teams) and Remitly. Partner APIs (Wise, OFX, Nium, Paysend, NALA) or a licensed pricing feed are the routes that don't depend on reading sites.
   - Change the `X-Open-Source-Client` header to name the commercial operator.
   - Promise customers no rights in the data, since the MIT licence covers only the code.
-- **SonaliPay.** If the project moves there, involve its compliance team early. SonaliPay is itself one of the providers ranked here, and Ria's and XE's terms target competitive use specifically.
 
 ### 7.5 Hosting the API
 
@@ -821,7 +840,7 @@ Checked against vendor documentation on 2026-11-04:
 - **Recommendation:**
   - Use Neon Free in London (`aws-eu-west-2`, next to `lhr1`) while the API is unpaid.
   - Move to Vercel Pro and Neon's paid plan (pay per use, roughly $3 to $20 a month) before the first paying customer.
-  - The code uses plain Postgres through `node-postgres` and SQL migrations, so it can move to another Postgres, such as SonaliPay's own, unchanged.
+  - The code uses plain Postgres through `node-postgres` and SQL migrations, so it can move to another Postgres unchanged.
 
 ---
 

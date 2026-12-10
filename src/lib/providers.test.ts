@@ -166,3 +166,15 @@ describe("Transfer Galaxy quote", () => {
     expect(parseTransferGalaxyForm(form)).toEqual({ __RequestVerificationToken: "tok123", SendingCurrency: "GBP", CurrentPageId: "55374" });
   });
 });
+
+describe("UK specialists serving Pakistan", () => {
+  it("offers SonaliPay and REMITnGO from the UK only, to Bangladesh and Pakistan", async () => {
+    const { getCorridor, inCountry } = await import("./corridors");
+    const { sonalipay } = await import("./providers/sonalipay");
+    const { remitngo } = await import("./providers/remitngo");
+    for (const provider of [sonalipay, remitngo]) {
+      for (const id of ["GBP-BDT", "GBP-PKR"]) expect(provider.urlFor(inCountry(getCorridor(id)!, null)), `${provider.id} ${id}`).toBeTruthy();
+      for (const id of ["EUR-PKR", "USD-PKR", "CAD-PKR"]) expect(provider.urlFor(inCountry(getCorridor(id)!, null)), `${provider.id} ${id}`).toBeUndefined();
+    }
+  });
+});

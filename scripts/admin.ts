@@ -1,6 +1,6 @@
 // Manages API customers in the database in DATABASE_URL.
 //   bun run admin list
-//   bun run admin create-org "SonaliPay" [--plan free|pro|enterprise]
+//   bun run admin create-org "Acme Remit" [--plan free|pro|enterprise]
 //   bun run admin create-key <organization id> "Production" [--expires 2027-12-31]  (works through that UTC day)
 //   bun run admin revoke <key id>
 //   bun run admin set-plan <organization id> <plan>

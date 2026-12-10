@@ -142,7 +142,7 @@ describe("catalogue", () => {
     const ids = body.providers.map((p: { id: string }) => p.id);
     expect(ids).toContain("taptapsend");
     expect(ids).not.toContain("xe");
-    expect(ids).not.toContain("sonalipay"); // Bangladesh only
+    expect(ids).not.toContain("sonalipay"); // UK only
   });
 
   it("treats a lone currency as an incomplete corridor rather than ignoring it", async () => {

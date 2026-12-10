@@ -16,7 +16,7 @@ describe("API customers", () => {
   });
 
   it("counts requests per key per minute and per organization per month", async () => {
-    const org = await createOrganization(db, { name: "SonaliPay", plan: "pro" });
+    const org = await createOrganization(db, { name: "Acme Remit", plan: "pro" });
     const a = await createApiKey(db, { organizationId: org.id, name: "prod" });
     const b = await createApiKey(db, { organizationId: org.id, name: "staging" });
     expect(a.key).toMatch(/^rrc_live_[\w-]{32}$/);
@@ -30,7 +30,7 @@ describe("API customers", () => {
     const second = await recordRequest(db, hashKey(a.key), at("2026-11-04T10:00:59Z"));
     const nextMinute = await recordRequest(db, hashKey(a.key), at("2026-11-04T10:01:00Z"));
 
-    expect(first).toMatchObject({ organizationName: "SonaliPay", plan: "pro", minuteRequests: 1, monthRequests: 3 });
+    expect(first).toMatchObject({ organizationName: "Acme Remit", plan: "pro", minuteRequests: 1, monthRequests: 3 });
     expect(second).toMatchObject({ minuteRequests: 2, monthRequests: 4 });
     expect(second!.windowEndsAt.toISOString()).toBe("2026-11-04T10:01:00.000Z");
     expect(nextMinute).toMatchObject({ minuteRequests: 1, monthRequests: 5 });

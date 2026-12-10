@@ -19,7 +19,7 @@ Pick the currency you send (and, for euros, your country), where it's going (tak
 
 | You send | Sending from | To Bangladesh (BDT) | To Pakistan (PKR) |
 | --- | --- | --- | --- |
-| GBP | United Kingdom | 26, including LemFi, Dahabshiil, Transfer Galaxy and UK specialists SonaliPay, RizRemit, REMITnGO (BRAC Saajan), NEC Money, RemitChoice, IFIC Money Transfer and BA Exchange | 23, including LemFi, Dahabshiil, Transfer Galaxy, RizRemit, NEC Money and RemitChoice |
+| GBP | United Kingdom | 26, including LemFi, Dahabshiil, Transfer Galaxy and UK specialists SonaliPay, RizRemit, REMITnGO (BRAC Saajan), NEC Money, RemitChoice, IFIC Money Transfer and BA Exchange | 25, including LemFi, Dahabshiil, Transfer Galaxy and UK specialists SonaliPay, REMITnGO (BRAC Saajan), RizRemit, NEC Money and RemitChoice |
 | EUR | Italy (default), Spain, France, Germany, Portugal or Ireland | 19 from Italy, including LemFi, Dahabshiil, Transfer Galaxy and National Exchange Co.; 17 or 18 elsewhere | 19 from Italy, the same plus OFX; 16 or 17 elsewhere |
 | USD | United States | 16, including Pangea, BOSS Money and Sonali Exchange | 15, including LemFi and BOSS Money |
 | CAD | Canada | 16, including LemFi, Dahabshiil and BMO | 14, including LemFi and Dahabshiil |
