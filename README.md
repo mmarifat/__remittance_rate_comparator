@@ -81,7 +81,7 @@ Every request to a provider carries an `X-Open-Source-Client: Remittance Rate Co
 
 ## Caveats
 
-- These are unofficial uses of public calculators, and any provider can change or block them. A failed provider appears under "Couldn't check just now" with a link to its site.
+- These are unofficial uses of public calculators, and any provider can change or block them. A failed provider appears under "Couldn't check just now" with a link to its site. After a provider refuses a request (HTTP 403) or asks us to slow down (HTTP 429), it isn't asked again for a while: 30 minutes after a refusal, or as long as it asks after a 429.
 - Vercel runs on datacenter IPs, which some bot protection treats more strictly than home connections. MoneyGram and Xoom currently block requests from Vercel, and Remitly's own calculator does too (it falls back to Wise's comparison data).
 - XE's quote response states that automatic extraction of rates is prohibited under its Terms of Use. To drop XE, remove it from `src/lib/providers/index.ts`.
 - First-transfer promotions are shown as notes; the ranking uses regular pricing where the provider exposes it.

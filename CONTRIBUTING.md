@@ -68,7 +68,7 @@ Things to know:
 - When a rate comes from a web page rather than an API, put the parsing in an exported function and add a test with a trimmed copy of the page to `src/lib/providers.test.ts`.
 - Use regular pricing, not first-transfer promotions. A response's headline price is often the promotional one (Sendwave's `effectiveExchangeRate`, WorldRemit's `value` next to a `crossedOutValue`); take the regular price for `rate` and `fee`, and put the deal in `promo` (see `sendwave.ts`).
 - If the price depends on the amount, quote a few amounts with `atTiers`. If it doesn't, return one quote.
-- Always use the helpers in `http.ts` (`getJson`, `postJson`, `postForm`, `getText`, `request`), never bare `fetch`. They add the `X-Open-Source-Client` header that tells providers who is asking, plus a timeout and a retry on HTTP 429.
+- Always use the helpers in `http.ts` (`getJson`, `postJson`, `postForm`, `getText`, `request`), never bare `fetch`. They add the `X-Open-Source-Client` header that tells providers who is asking, plus a timeout. After HTTP 403 or 429 they leave that host alone for a while (30 minutes after a 403; as long as Retry-After asks after a 429, or 5 minutes), so a provider that refuses us isn't asked again on every check. Never add a retry, proxy or other way round a refusal.
 - Rates more than 10% away from mid-market are dropped automatically, so a mistake in parsing won't show a wrong rate.
 
 ### Ground rules for providers

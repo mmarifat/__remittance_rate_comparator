@@ -15,7 +15,8 @@ const url = (country: CountryCode, corridor: Corridor) =>
   `https://www.westernunion.com/${country.toLowerCase()}/en/send-money-to-${destinationOf(corridor).slug}.html`;
 const ROUTES: Routes = {
   "GBP-BDT": { url }, "EUR-BDT": { url }, "USD-BDT": { url }, "CAD-BDT": { url },
-  "GBP-PKR": { url }, "EUR-PKR": { url }, "USD-PKR": { url }, "CAD-PKR": { url },
+  // From Spain to Pakistan, Western Union's catalogue answers P0043 (not offered) on every check.
+  "GBP-PKR": { url }, "EUR-PKR": { url, countries: ["IT", "FR", "DE", "PT", "IE"] }, "USD-PKR": { url }, "CAD-PKR": { url },
 };
 
 export const westernunion: ProviderDef = {

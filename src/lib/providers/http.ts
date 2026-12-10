@@ -11,19 +11,45 @@ const DEFAULT_HEADERS = {
 
 const TIMEOUT_MS = 10_000;
 
-/** fetch with browser-like headers, a timeout, one retry on 429, and an error on non-2xx. */
-export async function request(url: string, init: RequestInit = {}, retried = false): Promise<Response> {
+// A site that refuses us (403) or asks us to slow down (429) is left alone for a while instead of being
+// asked again on every check. Nothing is retried and no block is worked around: the provider shows as
+// not checked until the rest ends. Rests are kept per server instance.
+const REST_AFTER_403_MS = 30 * 60_000;
+const REST_AFTER_429_MS = 5 * 60_000;
+const MAX_REST_MS = 60 * 60_000;
+const resting = new Map<string, { until: number; status: number }>();
+
+/** How long a 429 asks us to wait: Retry-After in seconds or as a date, within limits. */
+function restAfter429(retryAfter: string | null, now: number): number {
+  if (!retryAfter) return REST_AFTER_429_MS;
+  const seconds = Number(retryAfter);
+  const ms = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(retryAfter) - now;
+  return Number.isFinite(ms) && ms > 0 ? Math.min(ms, MAX_REST_MS) : REST_AFTER_429_MS;
+}
+
+const clock = (ms: number) => new Date(ms).toISOString().slice(11, 16);
+
+/** fetch with browser-like headers and a timeout; an error on non-2xx, and a rest after 403 or 429. */
+export async function request(url: string, init: RequestInit = {}): Promise<Response> {
+  const host = new URL(url).host;
+  const rest = resting.get(host);
+  if (rest && rest.until > Date.now()) {
+    throw new Error(`Not checked: ${host} answered HTTP ${rest.status}, so it's left alone until ${clock(rest.until)} UTC`);
+  }
+  if (rest) resting.delete(host);
+
   const res = await fetch(url, {
     ...init,
     headers: { ...DEFAULT_HEADERS, ...init.headers },
     signal: AbortSignal.timeout(TIMEOUT_MS),
     cache: "no-store",
   });
-  if (res.status === 429 && !retried) {
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    return request(url, init, true);
+  if (res.status === 403 || res.status === 429) {
+    const now = Date.now();
+    const ms = res.status === 403 ? REST_AFTER_403_MS : restAfter429(res.headers.get("retry-after"), now);
+    resting.set(host, { until: now + ms, status: res.status });
   }
-  if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).host}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status} from ${host}`);
   return res;
 }
 
