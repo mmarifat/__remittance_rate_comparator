@@ -573,6 +573,15 @@ export function RateComparer({
             >
               add a provider or fix one
             </a>
+            . Run a service listed here?{" "}
+            <a
+              href={`${REPO_URL}#for-providers`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-brand"
+            >
+              Ask to be left out
+            </a>
             .
           </p>
           <ul className="flex gap-2">

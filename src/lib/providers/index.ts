@@ -30,7 +30,7 @@ import { xe } from "./xe";
 import { xoom } from "./xoom";
 import { urlsFrom } from "./routes";
 
-export const providers: ProviderDef[] = [
+const ALL_PROVIDERS: ProviderDef[] = [
   // Global apps
   withWiseFallback(remitly, "remitly"),
   taptapsend,
@@ -98,3 +98,16 @@ export const providers: ProviderDef[] = [
     domain: "bmo.com",
   }),
 ];
+
+/**
+ * Providers switched off on the page and in the API without a code change, for example when a provider
+ * asks to be left out: EXCLUDED_PROVIDERS=id,id. An excluded provider is never requested.
+ */
+const EXCLUDED_PROVIDERS = new Set(
+  (process.env.EXCLUDED_PROVIDERS ?? "")
+    .split(",")
+    .map((id) => id.trim())
+    .filter(Boolean),
+);
+
+export const providers: ProviderDef[] = ALL_PROVIDERS.filter((p) => !EXCLUDED_PROVIDERS.has(p.id));

@@ -178,3 +178,21 @@ describe("UK specialists serving Pakistan", () => {
     }
   });
 });
+
+describe("EXCLUDED_PROVIDERS", () => {
+  it("removes providers from the registry, so they're never requested", async () => {
+    const { vi } = await import("vitest");
+    vi.resetModules();
+    vi.stubEnv("EXCLUDED_PROVIDERS", " xe, ria ,");
+    try {
+      const { providers } = await import("./providers");
+      const ids = providers.map((p) => p.id);
+      expect(ids).not.toContain("xe");
+      expect(ids).not.toContain("ria");
+      expect(ids).toContain("wise");
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
+});

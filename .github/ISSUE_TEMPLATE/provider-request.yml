@@ -1,0 +1,30 @@
+name: Provider request
+description: For a money transfer service that wants to be left out, or to supply its rates officially
+labels: ["provider"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This site reads each service's public price calculator, only when a visitor asks, and identifies itself with the `X-Open-Source-Client` header. A service that asks to be left out is switched off without waiting for a code change. If you'd rather not ask publicly, message the maintainer through the LinkedIn link at the bottom of the site.
+  - type: input
+    id: provider
+    attributes:
+      label: Service
+      placeholder: e.g. Example Remit
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: Request
+      options:
+        - Leave our service out of the comparison
+        - We'd like to supply our rates through an official feed or partner API
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Anything we should know, such as which routes it applies to.

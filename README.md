@@ -83,11 +83,24 @@ Every request to a provider carries an `X-Open-Source-Client: Remittance Rate Co
 
 - These are unofficial uses of public calculators, and any provider can change or block them. A failed provider appears under "Couldn't check just now" with a link to its site. After a provider refuses a request (HTTP 403) or asks us to slow down (HTTP 429), it isn't asked again for a while: 30 minutes after a refusal, or as long as it asks after a 429.
 - Vercel runs on datacenter IPs, which some bot protection treats more strictly than home connections. MoneyGram and Xoom currently block requests from Vercel, and Remitly's own calculator does too (it falls back to Wise's comparison data).
-- XE's quote response states that automatic extraction of rates is prohibited under its Terms of Use. To drop XE, remove it from `src/lib/providers/index.ts`.
+- XE's quote response states that automatic extraction of rates is prohibited under its Terms of Use. To drop XE, or any provider, set `EXCLUDED_PROVIDERS=xe` (see [For providers](#for-providers)).
 - First-transfer promotions are shown as notes; the ranking uses regular pricing where the provider exposes it.
 - National Exchange Co. doesn't publish its fees, so its fee shows as "Not listed" and it's never marked as giving the most money after fees.
 - The [rates API](docs/api.md) resells data from these public calculators. Several providers' terms restrict automated access or commercial reuse; see [docs/market-research.md](docs/market-research.md) before charging for it.
 - Not included: ACE Money Transfer, Remitbee, Placid Express, Revolut, Majority and ShareMoney (Cloudflare blocks non-browser requests, and none appears in a public comparison feed), CIBC Global Money Transfer (needs a login), Afriex (no public calculator), MoneyTO (its calculator only gives its first-transfer rate), Small World (stopped trading in 2024; its domain is now an unrelated site). Boss Revolution uses the same calculator and prices as BOSS Money, so it's listed once. [docs/market-research.md](docs/market-research.md) has the full survey.
+
+## For providers
+
+If you run one of the services compared here:
+
+- **How your prices are read.**
+  - The site reads your public price calculator, the same request your website makes for any visitor.
+  - It does this only when someone opens the page or presses Refresh, and one check is shared by every visitor for two minutes. Nothing runs on a schedule, and no rates are stored.
+  - Requests carry an `X-Open-Source-Client` header naming this site and linking to this repository.
+  - It uses no logins, proxies, rotating addresses or CAPTCHA solving.
+  - If your site refuses a request, the service is left alone for at least 30 minutes.
+- **To be left out**, open a [provider request](../../issues/new?template=provider-request.yml), or message the maintainer through the LinkedIn link below if you'd rather not ask publicly. Your service is switched off with the `EXCLUDED_PROVIDERS` setting, without waiting for a code change, and is then never requested.
+- **To supply your rates officially**, through a partner API or an affiliate feed, use the same request. That's the preferred way to be listed.
 
 ## Author
 

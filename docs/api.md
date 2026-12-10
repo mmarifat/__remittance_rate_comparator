@@ -100,7 +100,7 @@ Errors look like `{ "error": { "code": "invalid_amount", "message": "…" } }`.
 - Prices come from each provider's public calculator, the same one its website uses. Where a provider's own calculator blocks us, the price may come from Wise's published comparison data, and the provider's `note` says so.
 - Regular prices are used for ranking. First-transfer deals are only applied with `newCustomer=true`.
 - Fees are in the sending currency. Some providers don't publish fees; those quotes have `feeUnknown: true`.
-- XE is left out of the API (it's still on the comparison page): its responses say automated extraction of its rates isn't allowed. To leave out more, set `API_EXCLUDED_PROVIDERS=id,id` in the environment. No code change is needed, and since no rates are stored there is nothing to purge.
+- XE is left out of the API (it's still on the comparison page): its responses say automated extraction of its rates isn't allowed. To leave out more from the API only, set `API_EXCLUDED_PROVIDERS=id,id` in the environment; `EXCLUDED_PROVIDERS=id,id` removes a provider from the page and the API alike. No code change is needed, and since no rates are stored there is nothing to purge.
 
 ## Running it
 

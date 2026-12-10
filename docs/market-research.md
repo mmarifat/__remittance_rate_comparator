@@ -818,7 +818,7 @@ ACE Money Transfer, read in November 2026 and not integrated, allows personal, n
 
 - **Only Paysend and NALA have no relevant clause.** NEC Money and REMITnGO limit only reproduction. Every other provider either bans automated access outright or allows personal, non-commercial use only.
 - **Wise's comparison data is the single biggest exposure.** It supplies Skrill, BMO and OFX, and it is the fallback for Remitly, Instarem, Western Union, MoneyGram and Xoom. One objection from Wise would affect eight providers.
-- **The API excludes XE by default.** `API_EXCLUDED_PROVIDERS` removes any other provider without a code change. The API stores no rates, so there is nothing to delete afterwards.
+- **The API excludes XE by default.** `API_EXCLUDED_PROVIDERS` removes any other provider from the API without a code change, and `EXCLUDED_PROVIDERS` removes one from the page and the API alike, for example when a provider asks to be left out (README, "For providers"). The API stores no rates, so there is nothing to delete afterwards.
 - **Before taking payment:**
   - Get written permission from each provider the paid API serves, starting with Wise (its comparison and partner teams) and Remitly. Partner APIs (Wise, OFX, Nium, Paysend, NALA) or a licensed pricing feed are the routes that don't depend on reading sites.
   - Change the `X-Open-Source-Client` header to name the commercial operator.
