@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { NOINDEX } from "./src/lib/site";
 
 // Sent with every response. The content security policy only forbids framing; a full script policy
 // would need nonces for Next's inline scripts and the analytics script, for little gain on a site
@@ -11,8 +12,11 @@ const SECURITY_HEADERS = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
 ];
 
+// A private copy (NOINDEX=1) also tells every crawler not to index or follow anything it reaches.
+const HEADERS = NOINDEX ? [...SECURITY_HEADERS, { key: "X-Robots-Tag", value: "noindex, nofollow" }] : SECURITY_HEADERS;
+
 const nextConfig: NextConfig = {
-  headers: async () => [{ source: "/:path*", headers: SECURITY_HEADERS }],
+  headers: async () => [{ source: "/:path*", headers: HEADERS }],
 };
 
 export default nextConfig;

@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { corridorPages } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { NOINDEX, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (NOINDEX) return [];
   return [
     { url: SITE_URL, changeFrequency: "hourly", priority: 1 },
     // Next writes these into <loc> as they are, so the query's & has to be escaped for the XML.

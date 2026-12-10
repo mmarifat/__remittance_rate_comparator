@@ -2,7 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Anek_Bangla, Hind_Siliguri } from "next/font/google";
 import { linkMetadata } from "@/lib/seo";
-import { AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
+import { AUTHOR, NOINDEX, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const anek = Anek_Bangla({
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
   ],
   creator: AUTHOR.name,
   publisher: AUTHOR.name,
+  ...(NOINDEX && { robots: { index: false, follow: false } }),
 };
 
 export const viewport: Viewport = {

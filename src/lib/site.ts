@@ -10,6 +10,13 @@ export const SITE_URL =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
+/**
+ * NOINDEX=1 keeps search engines out: robots.txt disallows everything, the sitemap is empty, and every
+ * response says noindex. For a private copy behind Vercel Authentication, in case that protection is
+ * ever switched off. Read at build time, so redeploy after changing it.
+ */
+export const NOINDEX = /^(1|true|yes)$/i.test(process.env.NOINDEX?.trim() ?? "");
+
 export const REPO_URL = "https://github.com/mmarifat/__remittance_rate_comparator";
 
 export const AUTHOR = {

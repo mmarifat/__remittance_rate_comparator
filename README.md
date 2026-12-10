@@ -73,6 +73,16 @@ The live site deploys from `main` automatically. To run your own copy, import th
 
 `vercel.json` pins functions to London (`lhr1`) because some providers price by the caller's location.
 
+### A private copy
+
+To run a copy that only named people can open:
+
+1. In the project's **Settings → Deployment Protection**, turn on **Vercel Authentication** and choose **All Deployments**. The default, Standard Protection, leaves the production domain public.
+2. Give each person access. On a Pro team you can add them as **Viewer** members, which are free seats but can see every project in the team. Or they open the site, click **Request access**, and you approve it for this project only. Each person signs in with their own Vercel account, and removing someone takes effect at once. Don't create Shareable Links for the project: anyone holding one gets in.
+3. Set `NOINDEX=1` and redeploy. `robots.txt` then disallows everything, the sitemap is empty, and every response carries `X-Robots-Tag: noindex, nofollow`, so search engines stay out even if the protection is ever switched off.
+
+Vercel's Hobby plan has no team roles, lets in one outside person per account and is for non-commercial use, so a copy for a business needs Pro.
+
 ## Contributing
 
 Contributions are welcome, especially fixing a provider that stopped working or adding a new one. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, a provider template, and the ground rules.
